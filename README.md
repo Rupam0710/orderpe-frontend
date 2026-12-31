@@ -165,3 +165,7 @@ docs/
   design-decisions.md  settled design choices
   screenshots/         images used in this README
 ```
+
+## License
+
+[MIT](LICENSE). The Nova design-system packages are not covered: they are proprietary and not part of this repo.
