@@ -7,6 +7,15 @@
 @custom-variant dark (&:is(.dark *));
 
 @layer base {
+  /* Height of the app shell's sticky header (AppShell): phone top bar 3rem, desktop bar 3.5rem, plus the 1.75rem
+     WhatsApp strip while it shows. */
+  :root { --shell-top: 3rem; }
+  :root:has([data-channel-strip]) { --shell-top: 4.75rem; }
+  @media (width >= 48rem) {
+    :root { --shell-top: 3.5rem; }
+    :root:has([data-channel-strip]) { --shell-top: 5.25rem; }
+  }
+  html { scroll-padding-top: var(--shell-top); }
   * { border-color: var(--border); }
   html, body {
     font-family: var(--family-body);

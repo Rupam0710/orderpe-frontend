@@ -170,7 +170,7 @@ function Thread({ id }: { id: string }) {
     <div className="min-w-0">
       {back}
       {/* Sticky glass header: the thread scrolls the window, so who you're talking to stays in view. */}
-      <div className="sticky top-2 z-20 rounded-card border bg-card/85 p-3 shadow-card backdrop-blur-md">
+      <div className="sticky top-[calc(var(--shell-top)+0.5rem)] z-20 rounded-card border bg-card/85 p-3 shadow-card backdrop-blur-md">
       <header className="flex flex-wrap items-center gap-3">
         <Avatar tone="soft" size="lg" name={name}><AvatarFallback /></Avatar>
         <div className="min-w-0 flex-1">
@@ -248,7 +248,7 @@ function Thread({ id }: { id: string }) {
         )}
       </div>
     </div>
-    <aside aria-label={`Orders from ${name}`} className="hidden rounded-card border bg-card p-4 shadow-card xl:sticky xl:top-6 xl:flex xl:flex-col xl:gap-2">
+    <aside aria-label={`Orders from ${name}`} className="hidden rounded-card border bg-card p-4 shadow-card xl:sticky xl:top-[calc(var(--shell-top)+1.5rem)] xl:flex xl:flex-col xl:gap-2">
       <SectionLabel as="h2">Orders</SectionLabel>
       {orders.isPending ? <Skeleton className="bg-skel-base h-24 rounded-card" />
         : !orders.data?.items.length ? <p className="text-ui text-muted-foreground">No orders yet</p>

@@ -48,3 +48,12 @@ The owner asked for a fuller, livelier look with product photos. This overrides 
 - **WhatsApp:** a hero shows the connection state with a live dot, replacing the header badge. The Stepper and the current step are cards. The two connection choices sit side by side with icons and tags. The QR code sits in a gradient frame and stays white inside, so scanners get their quiet zone. The connected state lists the number, connection type and bot state.
 - **Staff:** a team hero shows the head count and what staff can and can't do. Members are cards in a grid with an avatar and role badge, owner first. Staff cards carry the password-reset and remove actions in a footer. A dashed "Add a team member" tile ends the grid and replaces the one-member empty state.
 - **Account:** a profile hero shows the avatar, email, role and shop. The password card has a live length meter against the 10-character minimum. A "Your access" card shows the role and shop, what that role allows, and Log out. The theme switch stays in Settings (B4).
+
+## Warm surfaces, sticky header and footer (31 Dec 2026)
+
+The owner asked for warmer, contrasting colours instead of white and black, and a sticky header and footer like a storefront. This overrides the white and slate surfaces above.
+
+- **Palette, through `createTheme` only** (`src/lib/theme.ts`): cream page, ivory cards, a sand sidebar with peacock nav text, espresso headings and warm-brown body text. Dark mode uses espresso surfaces and a deep peacock sidebar instead of near-black. The hero gradient is peacock instead of Nova's indigo. The brand stays peacock: a coral primary would sit next to the orange warn chips and the red Cancel button.
+- **Sticky header** (`AppShell.tsx`): a bar with the breadcrumb and the signed-in user's menu (account, shop settings, theme, log out) on desktop; on phones, the hero top bar sticks and shows "Bot on" or "Bot paused".
+- **WhatsApp strip:** a burnt-orange strip (Nova `--orange-700`, white text over 5:1) above the header, on every page and both layouts, only while WhatsApp isn't connected. It has a Connect link for the owner and replaces the yellow in-page banner. Hidden while connected, because a line that never changes becomes noise. Its height is `--shell-top` in `src/index.css`. The screens' own sticky parts (chat list, chat header, buyer orders rail, product info) sit below it.
+- **Footer:** desktop only, pinned to the bottom of short pages. On phones the tab bar is the footer.

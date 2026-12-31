@@ -129,7 +129,7 @@ export function ProductDetail() {
           ))}
         </ul>
 
-        <div className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-4 lg:self-start">
+        <div className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-[calc(var(--shell-top)+1rem)] lg:self-start">
           <div>
             <h1 className="text-2xl md:text-3xl">{p.name}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-2">

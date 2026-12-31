@@ -17,7 +17,7 @@ export default defineConfig({
         short_name: "OrderPe",
         description: "WhatsApp orders and UPI payments for your shop",
         theme_color: "#0B5F73",
-        background_color: "#F1F5F9",
+        background_color: "#FBF5EA",
         display: "standalone",
         start_url: "/",
         // shortcut: SVG-only icon; add 192/512 PNGs if an install audit or iOS needs them.
