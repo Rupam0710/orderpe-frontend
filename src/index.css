@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@stgai/nova-tokens/tokens.css";
+@import "@stgai/nova-tokens/tailwind.css";
+@import "@stgai/nova-ui/styles.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * { border-color: var(--border); }
+  html, body {
+    font-family: var(--family-body);
+    line-height: var(--line-base);
+    background: var(--bg);
+    color: var(--text);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--family-display);
+    color: var(--heading);
+    font-weight: 700;
+    letter-spacing: var(--track-heading);
+  }
+
+  /* Phones only (below Nova's md breakpoint): 44 px targets for Nova controls that take no size prop.
+     Nova itself is left as is for desktop (owner decision, plan 001); min-* never shrinks anything. */
+  @media (width < 48rem) {
+    [data-slot="dialog-close"], [data-slot="sheet-close"],
+    [data-composer] button[aria-label] {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+    [data-composer] textarea { min-height: 2.75rem; }
+    [role="group"] > button[aria-pressed] {
+      min-height: 2.75rem;
+      white-space: nowrap;
+    }
+  }
+}
+
+/* shortcut: Nova's loading spinner is the button's last svg, which trips its icon padding (pr-2 / pr-3), so a busy
+   text-only button narrows by 4 px. Unlayered to beat Nova's utility. Delete once Nova fixes it upstream. */
+[data-slot="button"][aria-busy="true"].px-3:not(:has(> span > svg)) { padding-right: 0.75rem; }
+[data-slot="button"][aria-busy="true"].px-4:not(:has(> span > svg)) { padding-right: 1rem; }
+
+/* Phones: Nova's SegmentedControl items are px-6, so four of them (Products filter) overflow 390 px. Unlayered to beat the utility. */
+@media (width < 48rem) {
+  [role="group"] > button[aria-pressed] { padding-inline: 1rem; }
+}
+
+/* KR-10 press feedback, owner-approved app-side (Nova unchanged). Unlayered: Nova's transition-colors would drop `scale`. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="button"] {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, scale;
+  }
+  [data-slot="button"]:active:not(:disabled) { scale: 0.96; }
+}
+
+/* Owner-requested look (31 Dec 2026, see docs/design-decisions.md): Nova's hero blooms behind every screen, plus motion.
+   Colours come only from Nova tokens; every animation is off under reduced motion. */
+@layer base {
+  body {
+    background-image:
+      radial-gradient(60rem 40rem at 100% -10%, color-mix(in oklab, var(--hero-bloom-cool) 45%, transparent), transparent 70%),
+      radial-gradient(50rem 36rem at -10% 110%, color-mix(in oklab, var(--hero-bloom-warm) 35%, transparent), transparent 70%);
+    background-attachment: fixed;
+  }
+}
+
+.bg-hero { background: var(--hero-grad); color: var(--on-hero); }
+
+/* Decorative drifting blobs on hero panels. */
+.bloom {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 0.75rem; } }
+@keyframes drift {
+  50% { translate: 2.5rem -1.5rem; scale: 1.15; }
+  100% { translate: -1.5rem 1rem; scale: 0.95; }
+}
+@keyframes ping-soft { 75%, 100% { scale: 2.4; opacity: 0; } }
+
+/* Nova's --dur* (≤ 0.22 s) time control feedback; entrance, photo zoom and ambient drift have no token, so they are set here. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Staggered entrance: set --i on each item. */
+  .rise { animation: rise 0.4s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+  .bloom { animation: drift 14s ease-in-out infinite alternate; }
+  .bloom:nth-child(2n) { animation-duration: 18s; animation-direction: alternate-reverse; }
+  .live-dot::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit;
+    animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  /* Transform-only hover so Nova's button transition rule above is untouched. */
+  .lift { transition: translate var(--dur-slow) var(--ease), box-shadow var(--dur-slow) var(--ease), border-color var(--dur) var(--ease); }
+  .lift:hover { translate: 0 -3px; box-shadow: var(--brand-shadow); border-color: color-mix(in oklab, var(--brand) 35%, var(--border)); }
+  .zoom-img { transition: scale 0.5s var(--ease); }
+  .group:hover .zoom-img { scale: 1.06; }
+}
+.live-dot { position: relative; display: inline-block; border-radius: 9999px; }
+
+/* OrderPe logo: a small tilt on hover, and the amber dot breathes like a new-order ping. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-mark { transition: rotate var(--dur-slow) var(--ease), scale var(--dur-slow) var(--ease); }
+  .group\/logo:hover .logo-mark { rotate: -6deg; scale: 1.06; }
+  .logo-dot { transform-box: fill-box; transform-origin: center; animation: logo-ping 2.4s var(--ease) infinite; }
+}
+@keyframes logo-ping { 0%, 70%, 100% { scale: 1; } 80% { scale: 1.25; } }
+
+/* Owner request (31 Dec 2026): the hand cursor on everything clickable. Tailwind v4 resets buttons to the arrow.
+   :where() keeps it at zero specificity, so a cursor utility on an element still wins. */
+@layer base {
+  :where(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="tab"], [role="option"], [role="menuitem"],
+    summary, select, label:has(> input:not(:disabled)), input:is([type="checkbox"], [type="radio"], [type="file"]):not(:disabled)) { cursor: pointer; }
+}
+
+/* Inline text links: the underline thickens on hover. */
+a.underline { transition: text-decoration-thickness var(--dur) var(--ease), color var(--dur) var(--ease); }
+a.underline:hover { text-decoration-thickness: 2px; }
+
+/* Product page tabs: all panels share one grid cell, so the band keeps the tallest panel's height and switching never
+   moves the page. Inactive panels stay mounted (Base UI marks them hidden + inert) but invisible. In @layer base so its
+   !important outranks preflight's [hidden] { display: none !important } there (layered !important beats unlayered). */
+.tab-stack { display: grid; }
+.tab-stack > * { grid-area: 1 / 1; }
+@layer base {
+  .tab-stack > [inert] { display: block !important; visibility: hidden; }
+}
+@keyframes slide-in-left { from { opacity: 0; translate: 2.5rem 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* .is-switched is set on the first tab change, so nothing animates on first render. */
+  .tab-stack.is-switched > :not([inert]) { animation: slide-in-left 0.32s var(--ease) both; }
+}

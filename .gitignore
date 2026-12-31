@@ -1,0 +1,38 @@
+# Dependencies and build output
+node_modules
+dist
+dev-dist
+coverage
+*.tsbuildinfo
+
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.crt
+.npmrc.local
+.netrc
+
+# Internal docs: backend handoff holds demo logins, the demo OTP and internal ports; plans are review working notes
+docs/backend-handoff.md
+plans/
+
+# Proprietary Nova design-system packages (UNLICENSED): copy them in locally, never commit
+vendor/*.tgz
+
+# Tooling, agent and editor state
+.claude/
+graphify-out/
+.vscode/
+.idea/
+.history/
+
+# OS and logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
