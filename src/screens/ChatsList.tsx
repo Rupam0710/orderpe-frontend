@@ -22,7 +22,7 @@ export function Chats() {
   return (
     <div className="lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-6">
       {/* Sticky with its own scroll, so the thread keeps the window's scroll. */}
-      <aside aria-label="Chat list" className={`${open ? "hidden lg:block" : ""} lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto`}>
+      <aside aria-label="Chat list" className={`${open ? "hidden lg:block" : ""} lg:sticky lg:top-[calc(var(--shell-top)+1.5rem)] lg:max-h-[calc(100dvh-var(--shell-top)-3rem)] lg:overflow-y-auto`}>
         <ChatsList />
       </aside>
       {open ? <Outlet /> : (
